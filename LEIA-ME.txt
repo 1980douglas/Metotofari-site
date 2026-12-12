@@ -1,0 +1,21 @@
+MÉTODO FARI — SITE ESTÁTICO PARA PRÉVIA
+
+Arquivos: index.html, cadastro.html, privacidade.html, termos.html.
+
+PUBLICAR NO GITHUB
+1. Abra seu repositório.
+2. Faça upload dos quatro arquivos na raiz do repositório, substituindo o index.html antigo.
+3. Confirme as alterações.
+
+CLOUDFLARE PAGES
+1. Conecte o repositório do GitHub ao Cloudflare Pages.
+2. Projeto estático: framework None, sem comando de build; diretório de saída raiz (/ ou . conforme a interface).
+3. Verifique o endereço pages.dev antes de configurar o domínio metodofari.com.br.
+
+ATENÇÃO
+- Botões QUERO ME TRANSFORMAR funcionam como links para cadastro.html.
+- O cadastro está em preparação: não há coleta de dados, e-mails automáticos ou entrega do mapa.
+- Política de privacidade e termos são avisos provisórios, NÃO documentos finais.
+- Não existe contador real de vagas nem sistema de pagamento.
+- Fotos são carregadas de Unsplash e fontes de Google Fonts: exigem conexão.
+- Confirme todos os benefícios prometidos antes de divulgar o site como comercialmente operacional.
