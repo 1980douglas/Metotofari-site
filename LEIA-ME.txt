@@ -1,21 +1,19 @@
-MÉTODO FARI — SITE ESTÁTICO PARA PRÉVIA
+MÉTODO FARI — ARQUIVOS PARA PUBLICAÇÃO
 
-Arquivos: index.html, cadastro.html, privacidade.html, termos.html.
+1. Envie os quatro arquivos HTML para a RAIZ do repositório GitHub:
+   index.html, cadastro.html, privacidade.html, termos.html
+   Substitua os arquivos anteriores com os mesmos nomes.
+2. O site principal é index.html. Não renomeie.
+3. Se o Cloudflare estiver conectado ao GitHub com publicação automática configurada, uma atualização pode gerar nova implantação.
+4. Se você estiver usando o Worker criado por upload manual, atualizar o GitHub NÃO atualiza automaticamente o Worker. Será necessário fazer novo upload/deploy ou configurar Pages corretamente.
 
-PUBLICAR NO GITHUB
-1. Abra seu repositório.
-2. Faça upload dos quatro arquivos na raiz do repositório, substituindo o index.html antigo.
-3. Confirme as alterações.
+ATENÇÃO — PENDÊNCIAS ANTES DE RECEBER CADASTROS OU VENDER:
+- O formulário cadastro.html é uma DEMONSTRAÇÃO VISUAL. Não envia nem guarda dados.
+- Conectar serviço seguro de formulários, armazenamento e consentimento; testar recebimento.
+- Revisar e completar Política de Privacidade e Termos com identificação e contato do responsável.
+- Ativar e testar entrega do teste e materiais por e-mail.
+- Confirmar que todos os recursos anunciados estão realmente disponíveis; remover itens indisponíveis.
+- Se for publicar vagas limitadas, implementar contador REAL baseado em pagamentos confirmados.
+- Configurar domínio metodofari.com.br e HTTPS no Cloudflare.
 
-CLOUDFLARE PAGES
-1. Conecte o repositório do GitHub ao Cloudflare Pages.
-2. Projeto estático: framework None, sem comando de build; diretório de saída raiz (/ ou . conforme a interface).
-3. Verifique o endereço pages.dev antes de configurar o domínio metodofari.com.br.
-
-ATENÇÃO
-- Botões QUERO ME TRANSFORMAR funcionam como links para cadastro.html.
-- O cadastro está em preparação: não há coleta de dados, e-mails automáticos ou entrega do mapa.
-- Política de privacidade e termos são avisos provisórios, NÃO documentos finais.
-- Não existe contador real de vagas nem sistema de pagamento.
-- Fotos são carregadas de Unsplash e fontes de Google Fonts: exigem conexão.
-- Confirme todos os benefícios prometidos antes de divulgar o site como comercialmente operacional.
+O site não contém imagens externas, bibliotecas externas ou depoimentos.
