@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bússola FARI | Avaliação Gratuita</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font:16px Arial,sans-serif;padding:20px}
+main{max-width:720px;margin:auto}
+h1,h2{color:#d4af37}
+h1{text-align:center}
+.sub{text-align:center;color:#ddd}
+section{background:#1c1c1c;border:1px solid #a88945;border-radius:12px;padding:20px;margin:20px 0}
+.questao{padding:14px 0;border-bottom:1px solid #444}
+label{display:block;margin-bottom:10px;line-height:1.5}
+select,textarea{width:100%;padding:12px;border-radius:6px;font-size:16px}
+textarea{min-height:80px;margin-bottom:12px}
+button{width:100%;padding:15px;margin-top:12px;background:#d4af37;color:#111;border:0;border-radius:7px;font-size:16px;font-weight:bold;cursor:pointer}
+.nota{font-size:18px;margin:12px 0}
+.barra{height:12px;background:#444;border-radius:8px;overflow:hidden}
+.progresso{height:100%;background:#d4af37}
+@media print{
+body{background:white;color:black}
+section{background:white;color:black;border-color:#aaa}
+h1,h2{color:#80611d}
+form,button{display:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>✦ BÚSSOLA FARI</h1>
+<p class="sub">UMA JORNADA. UMA NOVA VERSÃO DE VOCÊ.</p>
+<h2>Avaliação gratuita</h2>
+<p>Responda às 16 perguntas, atribuindo notas de 0 a 5 para seu momento atual.</p>
+<p>0 = Inexistente | 1 = Muito baixo | 2 = Baixo | 3 = Moderado | 4 = Consistente | 5 = Muito desenvolvido</p>
+
+<form id="formulario"></form>
+<section id="resultado" hidden></section>
+</main>
+
+<script>
+const perguntas={
+FOCO:[
+"Tenho clareza sobre minhas prioridades atuais.",
+"Sei quais objetivos desejo alcançar.",
+"Reconheço os principais desafios que preciso superar.",
+"Consigo direcionar minha atenção ao que é importante."
+],
+AÇÃO:[
+"Transformo meus objetivos em ações concretas.",
+"Cumpro os compromissos que assumo comigo.",
+"Organizo minhas atividades para avançar.",
+"Tomo decisões mesmo diante de dificuldades."
+],
+RESULTADO:[
+"Acompanho os resultados das minhas ações.",
+"Percebo avanços nos objetivos que estabeleço.",
+"Aprendo com os resultados que não alcanço.",
+"Ajusto minhas estratégias quando necessário."
+],
+IDENTIDADE:[
+"Reconheço meus valores pessoais.",
+"Minhas escolhas estão alinhadas aos meus valores.",
+"Conheço meus pontos fortes e limitações.",
+"Minhas atitudes refletem quem desejo me tornar."
+]
+};
+
+const abertas=[
+"Qual é seu maior desafio pessoal ou profissional?",
+"O que deseja transformar nos próximos 90 dias?",
+"O que pode ajudar você nessa transformação?"
+];
+
+const form=document.getElementById("formulario");
+const resultado=document.getElementById("resultado");
+
+for(const [pilar,lista] of Object.entries(perguntas)){
+const sec=document.createElement("section");
+const titulo=document.createElement("h2");
+titulo.textContent=pilar;
+sec.append(titulo);
+
+lista.forEach((pergunta,i)=>{
+const div=document.createElement("div");
+div.className="questao";
+const label=document.createElement("label");
+const id=pilar+"_"+i;
+label.htmlFor=id;
+label.textContent=(i+1)+". "+pergunta;
+const select=document.createElement("select");
+select.id=id;
+select.required=true;
+
+const inicial=document.createElement("option");
+inicial.value="";
+inicial.textContent="Selecione sua nota";
+select.append(inicial);
+
+for(let n=0;n<=5;n++){
+const op=document.createElement("option");
+op.value=n;
+op.textContent=n;
+select.append(op);
+}
+div.append(label,select);
+sec.append(div);
+});
+form.append(sec);
+}
+
+const reflexoes=document.createElement("section");
+reflexoes.innerHTML="<h2>Suas reflexões</h2>";
+
+abertas.forEach((pergunta,i)=>{
+const label=document.createElement("label");
+label.textContent=pergunta;
+label.htmlFor="aberta_"+i;
+const area=document.createElement("textarea");
+area.id="aberta_"+i;
+reflexoes.append(label,area);
+});
+form.append(reflexoes);
+
+const botao=document.createElement("button");
+botao.type="submit";
+botao.textContent="VER MEU RESULTADO";
+form.append(botao);
+
+function classificacao(n){
+if(n<1.5)return "Atenção prioritária";
+if(n<2.5)return "Em desenvolvimento";
+if(n<3.5)return "Em construção";
+if(n<4.5)return "Desenvolvimento consistente";
+return "Ponto de destaque";
+}
+
+form.addEventListener("submit",e=>{
+e.preventDefault();
+const medias={};
+
+for(const [pilar,lista] of Object.entries(perguntas)){
+let soma=0;
+lista.forEach((_,i)=>{
+soma+=Number(document.getElementById(pilar+"_"+i).value);
+});
+medias[pilar]=soma/4;
+}
+
+const geral=Object.values(medias).reduce((a,b)=>a+b,0)/4;
+const ordem=Object.keys(medias).sort((a,b)=>medias[a]-medias[b]);
+
+resultado.hidden=false;
+resultado.innerHTML="";
+
+const titulo=document.createElement("h2");
+titulo.textContent="SEU RESULTADO FARI";
+resultado.append(titulo);
+
+const total=document.createElement("p");
+total.className="nota";
+total.textContent="Resultado geral: "+geral.toFixed(2)+" / 5 — "+classificacao(geral);
+resultado.append(total);
+
+for(const [pilar,nota] of Object.entries(medias)){
+const texto=document.createElement("p");
+texto.className="nota";
+texto.textContent=pilar+": "+nota.toFixed(2)+" / 5 — "+classificacao(nota);
+resultado.append(texto);
+
+const barra=document.createElement("div");
+barra.className="barra";
+const progresso=document.createElement("div");
+progresso.className="progresso";
+progresso.style.width=(nota/5*100)+"%";
+barra.append(progresso);
+resultado.append(barra);
+}
+
+const forte=document.createElement("p");
+forte.textContent="Ponto forte: "+ordem[3];
+resultado.append(forte);
+
+const prioridade=document.createElement("p");
+prioridade.textContent="Prioridade de desenvolvimento: "+ordem[0];
+resultado.append(prioridade);
+
+const recomendacao=document.createElement("p");
+recomendacao.textContent="Próximo passo: defina uma ação prática para fortalecer o pilar "+ordem[0]+".";
+resultado.append(recomendacao);
+
+const aviso=document.createElement("p");
+aviso.textContent="Esta versão de teste calcula o resultado no navegador. As respostas ainda não são salvas no histórico.";
+resultado.append(aviso);
+
+const imprimir=document.createElement("button");
+imprimir.type="button";
+imprimir.textContent="IMPRIMIR OU SALVAR EM PDF";
+imprimir.onclick=()=>window.print();
+resultado.append(imprimir);
+
+resultado.scrollIntoView({behavior:"smooth"});
+});
+</script>
+</body>
+</html>
